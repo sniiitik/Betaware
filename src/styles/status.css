@@ -1,0 +1,32 @@
+.not-found,
+.status-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.not-found {
+  justify-items: start;
+  gap: 18px;
+}
+
+.not-found h2 {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+}
+
+.verify-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.verify-message {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+}
+
+.verify-message-success {
+  color: #0f5132;
+}
+
+.verify-message-error {
+  color: #a61b00;
+}

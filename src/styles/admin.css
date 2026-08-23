@@ -1,0 +1,383 @@
+.admin-list {
+  display: grid;
+  gap: 18px;
+}
+
+.admin-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+}
+
+.admin-tabs a {
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+
+.admin-tabs .admin-tab-active {
+  background: var(--yellow);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.admin-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-overview-card {
+  display: grid;
+  min-height: 210px;
+  align-content: space-between;
+  gap: 14px;
+  padding: 22px;
+  border: 3px solid var(--ink);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.admin-overview-card strong {
+  font-size: clamp(3.6rem, 8vw, 6.4rem);
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.admin-overview-primary {
+  background: var(--yellow);
+}
+
+.admin-overview-role {
+  background: #d9ecff;
+}
+
+.admin-overview-card .admin-role-name {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.admin-section-panel {
+  display: grid;
+  gap: 24px;
+}
+
+.admin-section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 20px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.admin-section-intro {
+  max-width: 760px;
+}
+
+.admin-user-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-user-card {
+  box-shadow: none;
+}
+
+.admin-role-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+}
+
+.admin-role-control label {
+  display: grid;
+  gap: 7px;
+  font-family: 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+}
+
+.admin-role-control select {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  font: inherit;
+}
+
+.admin-lock-note,
+.admin-reviewer-note {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+}
+
+.admin-empty-state {
+  padding: 34px;
+  border: 3px dashed var(--ink);
+  background: #fff;
+}
+
+.admin-empty-state h3 {
+  margin: 0;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+.admin-card {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+  border: 3px solid var(--ink);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.admin-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.admin-card h3 {
+  margin: 0;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+}
+
+.admin-card p {
+  margin: 0;
+}
+
+.admin-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.admin-meta span,
+.status-pill {
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+
+.admin-submission-media {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+
+.admin-submission-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 2px solid var(--ink);
+  object-fit: cover;
+  object-position: top;
+}
+
+.admin-submission-media .admin-submission-logo {
+  aspect-ratio: 1;
+}
+
+.status-approved {
+  background: #d6ff9c;
+}
+
+.status-published {
+  background: #b9f6ca;
+}
+
+.status-in_review {
+  background: #d9ecff;
+}
+
+.status-changes_requested {
+  background: #ffd5ce;
+}
+
+.status-scheduled {
+  background: #d8ceff;
+}
+
+.status-rejected {
+  background: #ffd5ce;
+}
+
+.status-pending {
+  background: var(--yellow);
+}
+.status-open { background: var(--yellow); }
+.status-resolved { background: #b9f6ca; }
+.status-dismissed { background: #e8e1d6; }
+.admin-report-card .admin-meta a { padding: 8px 10px; border: 2px solid var(--ink); background: var(--yellow); font-weight: 700; }
+.admin-closed-reports { display: grid; gap: 16px; padding-top: 18px; border-top: 3px solid var(--ink); }
+.admin-closed-reports summary { margin-bottom: 16px; cursor: pointer; font: 700 .8rem 'IBM Plex Mono', monospace; }
+
+.status-admin {
+  background: #d6ff9c;
+}
+
+.status-owner {
+  background: var(--yellow);
+}
+
+.status-reviewer {
+  background: #ffd5ce;
+}
+
+.status-member {
+  background: #d9ecff;
+}
+
+.review-note {
+  display: grid;
+  gap: 5px;
+  padding: 13px;
+  border: 2px solid var(--ink);
+  background: #fff6a3;
+}
+
+.review-note strong,
+.submission-history summary,
+.moderation-control label,
+.founder-resubmit label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.moderation-control {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 2px solid var(--ink);
+  background: #f3ecdf;
+}
+
+.moderation-control label,
+.founder-resubmit label {
+  display: grid;
+  gap: 7px;
+}
+
+.moderation-control textarea,
+.moderation-control input,
+.founder-resubmit textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
+  resize: vertical;
+}
+
+.moderation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.submission-history {
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
+}
+
+.submission-history summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.submission-history ol {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding-left: 24px;
+}
+
+.submission-history li span,
+.submission-history li p {
+  display: block;
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+}
+
+.founder-resubmit {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 2px solid var(--ink);
+  background: #f3ecdf;
+}
+
+.founder-resubmit .button {
+  justify-self: start;
+}
+
+.founder-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 2px solid var(--ink);
+  list-style: none;
+}
+
+.founder-timeline li {
+  display: grid;
+  gap: 2px;
+  padding: 7px 9px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.founder-timeline time {
+  color: #666;
+  font-size: 0.6rem;
+}
+
+.scheduled-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .admin-header,
+  .admin-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-overview-grid,
+  .admin-user-list {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-role-control {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-card-head {
+    flex-direction: column;
+  }
+
+  .admin-submission-media {
+    grid-template-columns: 1fr;
+  }
+}

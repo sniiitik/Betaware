@@ -1,0 +1,268 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SubmissionStatus {
+  PENDING
+  IN_REVIEW
+  CHANGES_REQUESTED
+  SCHEDULED
+  APPROVED
+  PUBLISHED
+  REJECTED
+}
+
+enum ProductStage {
+  PRE_LAUNCH
+  BETA
+  LAUNCHED
+}
+
+enum PricingModel {
+  UNKNOWN
+  FREE
+  FREEMIUM
+  PAID
+}
+
+enum PlatformKind {
+  WEB
+  IOS
+  ANDROID
+  API
+  EXTENSION
+}
+
+enum UserRole {
+  MEMBER
+  REVIEWER
+  ADMIN
+  OWNER
+}
+
+enum AccountTokenKind {
+  PASSWORD_RESET
+  EMAIL_CHANGE
+}
+
+enum ReportReason {
+  BROKEN_LINK
+  MISLEADING
+  SPAM
+  COPYRIGHT
+  HARMFUL
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+model User {
+  id                 String              @id @default(cuid())
+  email              String              @unique
+  name               String
+  username           String?             @unique
+  passwordHash       String
+  role               UserRole            @default(MEMBER)
+  emailVerifiedAt    DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  submissions        Submission[]        @relation("SubmissionFounder")
+  reviewedSubmissions Submission[]       @relation("SubmissionReviewer")
+  submissionEvents   SubmissionEvent[]
+  accountTokens      AccountToken[]
+  filedReports       ProductReport[]       @relation("ReportsFiled")
+  resolvedReports    ProductReport[]       @relation("ReportsResolved")
+  products           Product[]           @relation("ProductOwners")
+  bookmarks          Bookmark[]
+  sessions           Session[]
+  verificationTokens VerificationToken[]
+}
+
+model CategoryGroup {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String
+  icon        String
+  description String
+  order       Int        @default(0)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  categories  Category[]
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  icon        String
+  description String
+  order       Int       @default(0)
+  featured    Boolean   @default(false)
+  groupId     String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  group       CategoryGroup @relation(fields: [groupId], references: [id])
+  products    Product[]
+  submissions Submission[]
+}
+
+model Product {
+  id            String         @id @default(cuid())
+  name          String
+  slug          String         @unique
+  tagline       String
+  description   String
+  statusLabel   String
+  website       String
+  logoUrl       String?
+  screenshots   String[]       @default([])
+  makers        String[]       @default([])
+  region        String         @default("global")
+  stage         ProductStage
+  pricing       PricingModel
+  platform      PlatformKind
+  votes         Int            @default(0)
+  bookmarks     Int            @default(0)
+  commentsCount Int            @default(0)
+  featured      Boolean        @default(false)
+  trendingScore Int            @default(0)
+  launchedAt    DateTime
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  categoryId    String
+  ownerId       String?
+  category      Category       @relation(fields: [categoryId], references: [id])
+  owner         User?          @relation("ProductOwners", fields: [ownerId], references: [id], onDelete: SetNull)
+  tags          ProductTag[]
+  submission    Submission?
+  bookmarkRows  Bookmark[]
+  reports       ProductReport[]
+}
+
+model Tag {
+  id        String       @id @default(cuid())
+  slug      String       @unique
+  name      String
+  createdAt DateTime     @default(now())
+  products  ProductTag[]
+}
+
+model ProductTag {
+  productId String
+  tagId     String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  tag       Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([productId, tagId])
+}
+
+model Submission {
+  id            String           @id @default(cuid())
+  productName   String
+  tagline       String
+  website       String
+  description   String
+  makers        Json
+  logoUrl       String?
+  screenshots   String[]         @default([])
+  topics        String[]         @default([])
+  status        SubmissionStatus @default(PENDING)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  reviewedAt    DateTime?
+  scheduledFor  DateTime?
+  reviewNote    String?
+  categoryId    String
+  founderId     String?
+  reviewerId    String?
+  publishedId   String?          @unique
+  category      Category         @relation(fields: [categoryId], references: [id])
+  founder       User?            @relation("SubmissionFounder", fields: [founderId], references: [id], onDelete: SetNull)
+  reviewer      User?            @relation("SubmissionReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+  publishedItem Product?         @relation(fields: [publishedId], references: [id])
+  events         SubmissionEvent[]
+}
+
+model SubmissionEvent {
+  id           String            @id @default(cuid())
+  submissionId String
+  actorId      String?
+  fromStatus   SubmissionStatus?
+  toStatus     SubmissionStatus
+  note         String?
+  createdAt    DateTime          @default(now())
+  submission   Submission        @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  actor        User?             @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([submissionId, createdAt])
+}
+
+model Bookmark {
+  userId     String
+  productId  String
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([userId, productId])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  userId     String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AccountToken {
+  id         String           @id @default(cuid())
+  tokenHash  String           @unique
+  kind       AccountTokenKind
+  payload    Json?
+  userId     String
+  expiresAt  DateTime
+  createdAt  DateTime         @default(now())
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, kind])
+}
+
+model ProductReport {
+  id           String       @id @default(cuid())
+  reason       ReportReason
+  details      String
+  reporterEmail String?
+  status       ReportStatus @default(OPEN)
+  resolution   String?
+  productId    String
+  reporterId   String?
+  resolvedById String?
+  createdAt    DateTime     @default(now())
+  resolvedAt   DateTime?
+  product      Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  reporter     User?        @relation("ReportsFiled", fields: [reporterId], references: [id], onDelete: SetNull)
+  resolvedBy   User?        @relation("ReportsResolved", fields: [resolvedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([productId])
+}

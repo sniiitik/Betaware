@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "ai-tools",
+    "name": "AI Tools",
+    "icon": "AI",
+    "description": "Generative products, copilots, and applied AI systems."
+  },
+  {
+    "slug": "developer-tools",
+    "name": "Developer Tools",
+    "icon": "DEV",
+    "description": "Products for builders, operators, and engineering teams."
+  },
+  {
+    "slug": "analytics",
+    "name": "Analytics",
+    "icon": "DATA",
+    "description": "Measurement, dashboards, forecasting, and product intelligence."
+  },
+  {
+    "slug": "productivity",
+    "name": "Productivity",
+    "icon": "FLOW",
+    "description": "Workflow, note-taking, planning, and execution systems."
+  },
+  {
+    "slug": "security",
+    "name": "Security",
+    "icon": "SAFE",
+    "description": "Security, compliance, permissions, and identity products."
+  },
+  {
+    "slug": "creator-tools",
+    "name": "Creator Tools",
+    "icon": "MAKE",
+    "description": "Products for creators, publishers, and audience businesses."
+  },
+  {
+    "slug": "sales-marketing",
+    "name": "Sales & Marketing",
+    "icon": "GROW",
+    "description": "Lead gen, outbound, marketing ops, and growth tooling."
+  },
+  {
+    "slug": "fintech",
+    "name": "Fintech",
+    "icon": "MONEY",
+    "description": "Payments, finance ops, and money management tools."
+  }
+]

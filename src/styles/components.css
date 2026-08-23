@@ -1,0 +1,216 @@
+.brutal-grid > * {
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.hero-copy,
+.hero-panel,
+.feature-card,
+.launch-card,
+.panel,
+.detail-main,
+.detail-sidebar,
+.submit-copy,
+.submit-form {
+  background: var(--panel);
+}
+
+.eyebrow,
+.stat-label,
+.feature-status,
+.launch-vote,
+.launch-meta,
+.heading-row a,
+.feature-card footer,
+.tag,
+.muted-label,
+.meta-row,
+.form-message {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+}
+
+.hero-actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+.button-primary {
+  background: var(--red);
+  color: #fffdf8;
+}
+
+.button-secondary {
+  background: var(--paper);
+}
+
+.launch-card {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 18px;
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.launch-body {
+  min-height: 96px;
+}
+
+.launch-card h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.launch-title-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 8px 0;
+}
+
+.launch-logo {
+  display: grid;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 2px solid var(--ink);
+  object-fit: cover;
+}
+
+.launch-logo-fallback {
+  background: var(--yellow);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.launch-card p {
+  margin: 0;
+  color: rgba(17, 17, 17, 0.82);
+}
+
+.launch-meta {
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+}
+
+.launch-vote,
+.feature-status {
+  display: inline-flex;
+  padding: 6px 10px;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  font-weight: 700;
+}
+
+.panel {
+  flex: 1;
+  padding: 20px;
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  margin: 0;
+  text-transform: uppercase;
+  line-height: 0.98;
+  font-size: clamp(1.7rem, 3vw, 2.8rem);
+}
+
+.panel p {
+  margin: 0;
+}
+
+.tag-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.tag {
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  text-transform: uppercase;
+  font-size: 0.86rem;
+}
+
+.category-glyph {
+  display: inline-flex;
+  width: 1.1rem;
+  height: 1.1rem;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -0.16em;
+  margin-right: 0.4rem;
+}
+
+.category-glyph svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.category-glyph-heading {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.button:hover,
+.button:focus-visible,
+.tag:hover,
+.tag:focus-visible,
+.topnav a:hover,
+.feature-card a:hover,
+.heading-row a:hover,
+.launch-meta a:hover {
+  transform: translate(-2px, -2px);
+}
+
+.button,
+.tag,
+.topnav a,
+.feature-card a,
+.heading-row a,
+.launch-meta a {
+  transition: transform 150ms ease;
+}
+
+@media (max-width: 720px) {
+  .panel,
+  .launch-card,
+  .detail-main,
+  .submit-copy,
+  .submit-form {
+    padding: 16px;
+  }
+}

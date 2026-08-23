@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+.vite/
+.DS_Store
+*.log
+
+# Local configuration and credentials. Keep only the documented template.
+.env
+.env.*
+!.env.example
+
+# User uploads and runtime JSON stores must never be committed.
+uploads/
+server/data/*.json
+!server/data/categories.json
+!server/data/category-taxonomy.json
+
+# Local database files and temporary Prisma output.
+prisma/*.db
+prisma/*.db-journal

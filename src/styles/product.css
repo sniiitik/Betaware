@@ -1,0 +1,125 @@
+.product-profile {
+  width: min(100%, 1080px);
+  margin-inline: auto;
+  gap: 18px;
+}
+
+.product-intro, .product-gallery, .product-story, .product-sidebar, .related-empty {
+  border: 3px solid var(--ink);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.product-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px; }
+.product-identity { display: flex; align-items: center; gap: 20px; min-width: 0; }
+
+.product-logo, .product-logo-fallback {
+  display: grid; flex: 0 0 auto; width: 52px; height: 52px; place-items: center;
+  border: 3px solid var(--ink); background: var(--yellow); object-fit: cover;
+  font-family: 'IBM Plex Mono', monospace; font-weight: 700;
+}
+
+.product-logo-large { width: 76px; height: 76px; font-size: 1.35rem; }
+.product-intro h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 4.25rem); line-height: .9; text-transform: uppercase; letter-spacing: -.045em; }
+.detail-tagline { margin: 10px 0 0; max-width: 60ch; font-size: 1.1rem; }
+
+.product-intro-score {
+  display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center;
+  min-width: 90px; padding: 10px; border: 3px solid var(--ink); background: var(--yellow);
+  font-family: 'IBM Plex Mono', monospace;
+}
+.product-intro-score strong { font-size: 1.3rem; }
+.product-intro-score span { grid-column: 1 / -1; font-size: .67rem; letter-spacing: .08em; }
+
+.product-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 740px) minmax(280px, 320px);
+  justify-content: center;
+  gap: 18px;
+  align-items: start;
+}
+.product-content { display: grid; gap: 18px; min-width: 0; }
+.product-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  overflow: hidden;
+  padding: 10px;
+  background: #ede7dc;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.product-gallery-single { grid-template-columns: 1fr; }
+.product-shot { min-width: 0; margin: 0; border: 2px solid var(--ink); background: #fff; }
+.product-shot-link { display: grid; place-items: center; background: #f8f5ef; }
+.product-shot img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  padding: 8px;
+  object-fit: contain;
+  object-position: center;
+}
+.product-gallery-single .product-shot img { height: clamp(280px, 32vw, 410px); }
+.product-shot figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-top: 2px solid var(--ink);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .62rem;
+  letter-spacing: .06em;
+}
+.product-shot-featured:nth-last-child(n + 3) { grid-column: 1 / -1; }
+.product-shot-featured:nth-last-child(n + 3) img { height: clamp(280px, 30vw, 390px); }
+
+.product-media-empty {
+  display: flex; align-items: center; gap: 14px; min-height: 210px; padding: 24px;
+  background: repeating-linear-gradient(-45deg, #fff 0, #fff 12px, #f3ecdf 12px, #f3ecdf 24px);
+}
+.product-media-empty strong, .product-media-empty span { display: block; }
+.product-media-empty span { margin-top: 4px; color: #666; }
+
+.product-story { padding: 24px; }
+.product-story h2 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.7rem); line-height: 1; text-transform: uppercase; }
+.product-story > p:last-child { margin: 18px 0 0; max-width: 72ch; white-space: pre-line; font-size: 1.05rem; line-height: 1.7; }
+.product-sidebar { overflow: hidden; position: sticky; top: 16px; }
+.product-visit-button { display: flex; align-items: center; justify-content: space-between; padding: 18px; background: var(--ink); color: #fff; font-weight: 700; text-transform: uppercase; }
+.product-side-section { padding: 18px; border-top: 3px solid var(--ink); background: #fff; }
+.product-side-section .stat-label { display: flex; align-items: center; gap: 8px; margin: 0 0 13px; font-size: .72rem; letter-spacing: .1em; }
+.maker-list, .product-topic-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.maker-chip, .product-topic-list span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 9px; border: 2px solid var(--ink); background: var(--panel); font-size: .86rem; }
+.maker-chip > span { display: grid; width: 24px; height: 24px; place-items: center; background: var(--yellow); font-family: 'IBM Plex Mono', monospace; font-weight: 700; }
+.product-facts { display: grid; gap: 12px; }
+.product-facts > div { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 8px; font-size: .84rem; }
+.product-facts strong, .product-facts a { text-transform: capitalize; font-family: 'IBM Plex Mono', monospace; font-size: .76rem; }
+.product-report-panel { border-top: 3px solid var(--ink); background: #ffd5ce; }
+.product-report-panel summary { display: flex; align-items: center; gap: 8px; padding: 14px 18px; cursor: pointer; font: .7rem 'IBM Plex Mono', monospace; list-style: none; }
+.product-report-panel summary::-webkit-details-marker { display: none; }
+.product-report-panel[open] summary { border-bottom: 2px solid var(--ink); }
+.product-report-panel form { display: grid; gap: 12px; padding: 16px; background: var(--panel); }
+.product-report-panel form > p { font-size: .82rem; line-height: 1.4; }
+.product-report-panel label { display: grid; gap: 6px; font: 700 .7rem 'IBM Plex Mono', monospace; text-transform: uppercase; }
+.product-report-panel label small { font-weight: 400; text-transform: none; }
+.product-report-panel select, .product-report-panel textarea, .product-report-panel input { width: 100%; padding: 10px; border: 2px solid var(--ink); border-radius: 0; background: #fff; font: .82rem 'Space Grotesk', sans-serif; }
+.product-report-panel .button { min-height: 42px; font-size: .72rem; }
+.sidebar-muted { color: #666; font-size: .84rem; }
+.related-heading { margin-top: 12px; }
+.related-empty { display: flex; justify-content: space-between; gap: 16px; padding: 20px; font-family: 'IBM Plex Mono', monospace; }
+.related-empty a { font-weight: 700; }
+.icon { flex: 0 0 auto; stroke: currentColor; stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
+
+@media (max-width: 900px) {
+  .product-detail-grid { grid-template-columns: 1fr; }
+  .product-sidebar { position: static; }
+}
+
+@media (max-width: 620px) {
+  .product-intro, .product-identity, .related-empty { align-items: flex-start; flex-direction: column; }
+  .product-gallery { grid-template-columns: 1fr; }
+  .product-shot-featured:nth-last-child(n + 3) { grid-column: auto; }
+  .product-shot img,
+  .product-gallery-single .product-shot img,
+  .product-shot-featured:nth-last-child(n + 3) img { height: min(360px, 70vw); }
+  .product-logo-large { width: 62px; height: 62px; }
+}
